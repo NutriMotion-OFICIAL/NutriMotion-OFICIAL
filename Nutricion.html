@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrición - NutriMotion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #4a5568;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-input {
+            transition: border-color 0.3s ease;
+        }
+        
+        .calculator-input:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img src="https://drive.google.com/uc?export=view&id=1Gr2TJrtTJjme1g5vGSLQ208s7LGsO7dX" alt="NutriMotion Logo" class="w-12 h-12 rounded-lg object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-12 h-12 bg-gradient-to-r from-gray-700 to-gray-900 rounded-lg flex items-center justify-center" style="display: none;">
+                            <span class="text-white font-bold text-xl">N</span>
+                        </div>
+                        <span class="ml-3 text-2xl font-bold text-gray-800">NutriMotion</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium">Inicio</a>
+                        <a href="Entrenamientos.html" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium">Entrenamientos</a>
+                        <a href="Nutricion.html" class="nav-link active text-gray-900 px-3 py-2 text-sm font-medium">Nutrición</a>
+                        <a href="Planes.html" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium">Planes</a>
+                        <a href="Nosotros.html" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium">Nosotros</a>
+                        <a href="Contacto.html" class="nav-link text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium">Contacto</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-gray-900 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-50">
+            <div class="p-4">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xl font-bold text-gray-800">NutriMotion</span>
+                    <button id="close-menu-btn" class="text-gray-700 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="space-y-4">
+                    <a href="index.html" class="block text-gray-700 hover:text-gray-900 py-2 text-lg font-medium mobile-nav-link">Inicio</a>
+                    <a href="Entrenamientos.html" class="block text-gray-700 hover:text-gray-900 py-2 text-lg font-medium mobile-nav-link">Entrenamientos</a>
+                    <a href="Nutricion.html" class="block text-gray-900 py-2 text-lg font-medium mobile-nav-link">Nutrición</a>
+                    <a href="Planes.html" class="block text-gray-700 hover:text-gray-900 py-2 text-lg font-medium mobile-nav-link">Planes</a>
+                    <a href="Nosotros.html" class="block text-gray-700 hover:text-gray-900 py-2 text-lg font-medium mobile-nav-link">Nosotros</a>
+                    <a href="Contacto.html" class="block text-gray-700 hover:text-gray-900 py-2 text-lg font-medium mobile-nav-link">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Header Section -->
+        <section class="bg-gradient-to-r from-green-600 to-green-800 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Nutrición</h1>
+                    <p class="text-xl text-green-100 max-w-2xl mx-auto">
+                        Calcula tu metabolismo basal y descubre los fundamentos de una alimentación saludable.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrition Main Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- BMR Calculator -->
+                    <div class="bg-gray-50 rounded-lg p-8 border border-gray-200">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">🔥 Calculadora de Metabolismo Basal</h3>
+                        
+                        <form id="bmr-calculator" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="gender" class="block text-sm font-medium text-gray-700 mb-2">Sexo</label>
+                                    <select id="gender" class="calculator-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                        <option value="male">Masculino</option>
+                                        <option value="female">Femenino</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="age" class="block text-sm font-medium text-gray-700 mb-2">Edad (años)</label>
+                                    <input type="number" id="age" min="15" max="80" class="calculator-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="25">
+                                </div>
+
+                                <div>
+                                    <label for="weight" class="block text-sm font-medium text-gray-700 mb-2">Peso (kg)</label>
+                                    <input type="number" id="weight" min="40" max="200" step="0.1" class="calculator-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="70">
+                                </div>
+
+                                <div>
+                                    <label for="height" class="block text-sm font-medium text-gray-700 mb-2">Altura (cm)</label>
+                                    <input type="number" id="height" min="140" max="220" class="calculator-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="175">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="activity" class="block text-sm font-medium text-gray-700 mb-2">Nivel de Actividad</label>
+                                <select id="activity" class="calculator-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="1.2">Sedentario (sin ejercicio)</option>
+                                    <option value="1.375">Ligero (1-3 días/semana)</option>
+                                    <option value="1.55">Moderado (3-5 días/semana)</option>
+                                    <option value="1.725">Activo (6-7 días/semana)</option>
+                                    <option value="1.9">Muy activo (2 veces/día)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                                Calcular Metabolismo Basal
+                            </button>
+                        </form>
+
+                        <!-- Results -->
+                        <div id="calculator-results" class="mt-8 space-y-6" style="display: none;">
+                            <div class="border-t border-gray-300 pt-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4 text-center">Tus Resultados</h4>
+                                
+                                <!-- Calories -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                    <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 text-center">
+                                        <h5 class="text-sm font-bold text-orange-800 mb-1">BMR</h5>
+                                        <p id="bmr-result" class="text-2xl font-bold text-orange-600">0</p>
+                                        <p class="text-xs text-orange-700">kcal/día en reposo</p>
+                                    </div>
+                                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+                                        <h5 class="text-sm font-bold text-green-800 mb-1">TDEE</h5>
+                                        <p id="tdee-result" class="text-2xl font-bold text-green-600">0</p>
+                                        <p class="text-xs text-green-700">kcal/día total</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Breakdown -->
+                                <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                    <h5 class="font-bold text-gray-800 mb-3 text-center">Gasto por Nivel de Actividad</h5>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="text-sm font-medium">Sedentario</span>
+                                            <span id="sedentary-calories" class="text-sm font-bold text-gray-700">0 kcal</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="text-sm font-medium">Ligero</span>
+                                            <span id="light-calories" class="text-sm font-bold text-gray-700">0 kcal</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="text-sm font-medium">Moderado</span>
+                                            <span id="moderate-calories" class="text-sm font-bold text-gray-700">0 kcal</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="text-sm font-medium">Activo</span>
+                                            <span id="active-calories" class="text-sm font-bold text-gray-700">0 kcal</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <span class="text-sm font-medium">Muy activo</span>
+                                            <span id="very-active-calories" class="text-sm font-bold text-gray-700">0 kcal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nutrition Tips -->
+                    <div class="space-y-6">
+                        <!-- What is BMR -->
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 shadow-lg">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">⚡ ¿Qué es el Metabolismo Basal?</h3>
+                            <p class="text-gray-600 mb-4">
+                                El BMR es la cantidad mínima de energía que tu cuerpo necesita para mantener las funciones vitales básicas en reposo.
+                            </p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-600">•</span>
+                                    <span>Respiración y circulación sanguínea</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-600">•</span>
+                                    <span>Producción de células y reparación</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-600">•</span>
+                                    <span>Procesamiento de nutrientes</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-green-600">•</span>
+                                    <span>Síntesis de proteínas</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Macronutrients -->
+                        <div class="bg-white rounded-lg p-6 border border-gray-200 shadow-lg">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">🍽️ Macronutrientes Esenciales</h3>
+                            <div class="space-y-4">
+                                <div class="border-l-4 border-red-500 pl-4">
+                                    <h4 class="font-semibold text-red-700">Proteínas (4 kcal/g)</h4>
+                                    <p class="text-sm text-gray-600">Construyen y reparan músculos. Fuentes: pollo, pescado, huevos, legumbres.</p>
+                                    <p class="text-xs text-red-600 mt-1">Recomendado: 1.6-2.2g por kg de peso</p>
+                                </div>
+                                <div class="border-l-4 border-yellow-500 pl-4">
+                                    <h4 class="font-semibold text-yellow-700">Carbohidratos (4 kcal/g)</h4>
+                                    <p class="text-sm text-gray-600">Principal fuente de energía. Fuentes: arroz, avena, frutas, verduras.</p>
+                                    <p class="text-xs text-yellow-600 mt-1">Recomendado: 3-7g por kg de peso</p>
+                                </div>
+                                <div class="border-l-4 border-green-500 pl-4">
+                                    <h4 class="font-semibold text-green-700">Grasas (9 kcal/g)</h4>
+                                    <p class="text-sm text-gray-600">Hormonas y absorción de vitaminas. Fuentes: aceite de oliva, frutos secos, aguacate.</p>
+                                    <p class="text-xs text-green-600 mt-1">Recomendado: 0.8-1.2g por kg de peso</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hydration -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                            <h3 class="text-lg font-bold text-blue-800 mb-4">💧 Hidratación Óptima</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-blue-600 text-lg">✅</span>
+                                    <p class="text-blue-700"><strong>Cantidad diaria:</strong> 35ml por kg de peso corporal (mínimo 2.5L)</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-blue-600 text-lg">✅</span>
+                                    <p class="text-blue-700"><strong>Antes del ejercicio:</strong> 500ml, 2 horas antes</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-blue-600 text-lg">✅</span>
+                                    <p class="text-blue-700"><strong>Durante el ejercicio:</strong> 150-250ml cada 15-20 minutos</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-blue-600 text-lg">✅</span>
+                                    <p class="text-blue-700"><strong>Después del ejercicio:</strong> 150% del peso perdido en sudor</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meal Timing -->
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                            <h3 class="text-lg font-bold text-green-800 mb-4">⏰ Timing de Comidas</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-green-600 text-lg">🌅</span>
+                                    <p class="text-green-700"><strong>Desayuno:</strong> Dentro de 1 hora al despertar. Incluye proteína y carbohidratos.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-green-600 text-lg">🏋️</span>
+                                    <p class="text-green-700"><strong>Pre-entreno:</strong> Carbohidratos simples 30-60 min antes.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-green-600 text-lg">💪</span>
+                                    <p class="text-green-700"><strong>Post-entreno:</strong> Proteína + carbohidratos dentro de 2 horas.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-green-600 text-lg">🌙</span>
+                                    <p class="text-green-700"><strong>Cena:</strong> 2-3 horas antes de dormir. Proteína + verduras.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- General Tips -->
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+                            <h3 class="text-lg font-bold text-yellow-800 mb-4">💡 Consejos Generales</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-yellow-600 text-lg">✅</span>
+                                    <p class="text-yellow-700"><strong>Come cada 3-4 horas:</strong> Mantiene el metabolismo activo y controla el hambre.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-yellow-600 text-lg">✅</span>
+                                    <p class="text-yellow-700"><strong>Incluye fibra:</strong> 25-35g diarios para mejor digestión y saciedad.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-yellow-600 text-lg">✅</span>
+                                    <p class="text-yellow-700"><strong>Planifica tus comidas:</strong> Prepara con anticipación para evitar decisiones impulsivas.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-yellow-600 text-lg">✅</span>
+                                    <p class="text-yellow-700"><strong>Escucha tu cuerpo:</strong> Ajusta las porciones según tu hambre y saciedad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Tips Section -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Weight Loss Tips -->
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                        <h3 class="text-lg font-bold text-red-800 mb-4 text-center">🔥 Para Bajar de Peso</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-2">
+                                <span class="text-red-600 text-sm">•</span>
+                                <p class="text-red-700 text-sm">Déficit de 300-500 kcal diarias</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-red-600 text-sm">•</span>
+                                <p class="text-red-700 text-sm">Proteína alta: 2.2-2.8g por kg</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-red-600 text-sm">•</span>
+                                <p class="text-red-700 text-sm">Cardio 150-300 min/semana</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-red-600 text-sm">•</span>
+                                <p class="text-red-700 text-sm">Muchas verduras y fibra</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Muscle Gain Tips -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                        <h3 class="text-lg font-bold text-blue-800 mb-4 text-center">💪 Para Ganar Músculo</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-2">
+                                <span class="text-blue-600 text-sm">•</span>
+                                <p class="text-blue-700 text-sm">Superávit de 300-500 kcal</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-blue-600 text-sm">•</span>
+                                <p class="text-blue-700 text-sm">Proteína: 2.2-2.5g por kg</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-blue-600 text-sm">•</span>
+                                <p class="text-blue-700 text-sm">Carbohidratos: 5-7g por kg</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-blue-600 text-sm">•</span>
+                                <p class="text-blue-700 text-sm">Entrena fuerza 3-5x/semana</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance Tips -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                        <h3 class="text-lg font-bold text-green-800 mb-4 text-center">⚖️ Para Mantener</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-2">
+                                <span class="text-green-600 text-sm">•</span>
+                                <p class="text-green-700 text-sm">Come según tu TDEE</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-green-600 text-sm">•</span>
+                                <p class="text-green-700 text-sm">Regla 80/20 para flexibilidad</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-green-600 text-sm">•</span>
+                                <p class="text-green-700 text-sm">Monitorea peso semanalmente</p>
+                            </div>
+                            <div class="flex items-start space-x-2">
+                                <span class="text-green-600 text-sm">•</span>
+                                <p class="text-green-700 text-sm">Varía tus alimentos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // BMR Calculator
+        document.getElementById('bmr-calculator').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const gender = document.getElementById('gender').value;
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseInt(document.getElementById('height').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+
+            if (!age || !weight || !height) {
+                // Create inline message instead of alert
+                showMessage('Por favor, completa todos los campos obligatorios.', 'error');
+                return;
+            }
+
+            // Calculate BMR using Mifflin-St Jeor equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            // Calculate TDEE
+            const tdee = bmr * activity;
+
+            // Calculate different activity levels
+            const sedentary = Math.round(bmr * 1.2);
+            const light = Math.round(bmr * 1.375);
+            const moderate = Math.round(bmr * 1.55);
+            const active = Math.round(bmr * 1.725);
+            const veryActive = Math.round(bmr * 1.9);
+
+            // Display results
+            document.getElementById('bmr-result').textContent = Math.round(bmr);
+            document.getElementById('tdee-result').textContent = Math.round(tdee);
+            
+            document.getElementById('sedentary-calories').textContent = sedentary + ' kcal';
+            document.getElementById('light-calories').textContent = light + ' kcal';
+            document.getElementById('moderate-calories').textContent = moderate + ' kcal';
+            document.getElementById('active-calories').textContent = active + ' kcal';
+            document.getElementById('very-active-calories').textContent = veryActive + ' kcal';
+
+            // Show results
+            document.getElementById('calculator-results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('calculator-results').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'nearest' 
+            });
+        });
+
+        // Helper function to show messages
+        function showMessage(message, type) {
+            // Remove existing message if any
+            const existingMessage = document.querySelector('.inline-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            // Create new message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `inline-message p-4 rounded-lg mb-4 ${type === 'error' ? 'bg-red-50 border border-red-200 text-red-700' : 'bg-green-50 border border-green-200 text-green-700'}`;
+            messageDiv.textContent = message;
+
+            // Insert message at the top of the form
+            const form = document.getElementById('bmr-calculator');
+            form.insertBefore(messageDiv, form.firstChild);
+
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f40e51662df02f',t:'MTc2MDU4MTAwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
